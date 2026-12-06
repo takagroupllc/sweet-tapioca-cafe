@@ -362,6 +362,38 @@
     .pill-outline-white { border: 1.5px solid rgba(255,255,255,.55); color: #fff; } .pill-outline-white:hover { background: rgba(255,255,255,.14); border-color: #fff; }
     .cta-panel { text-align: center; }
     .cta-sub { color: rgba(255,255,255,.85); max-width: 520px; margin: .4rem auto 1.8rem; font-size: .95rem; line-height: 1.7; }
+
+    /* ─── EVENT INQUIRY FORM (Netlify Forms; notifications go to the cafe inbox) ─── */
+    #inquiry { scroll-margin-top: 7rem; }
+    .inquiry-card { background: #fff; border-radius: 28px; padding: 2.25rem 2.25rem 2rem; max-width: 720px; margin: 0 auto; text-align: left; color: var(--ink); }
+    .inquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; }
+    .inquiry-grid .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field label { font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--navy); }
+    .field label span { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); }
+    .field input, .field textarea { width: 100%; border: 1.5px solid rgba(14,37,88,.22); border-radius: 14px; padding: .8rem .95rem; font-family: var(--body); font-size: .92rem; color: var(--ink); background: var(--paper); transition: border-color .15s, background .15s; }
+    .field textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--sky-text); background: #fff; box-shadow: 0 0 0 3px rgba(14,110,158,.18); }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--navy); background: var(--sky-mist); }
+    .field-hint { font-size: .74rem; line-height: 1.55; color: var(--muted); }
+    .inquiry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.5rem; }
+    .inquiry-actions .btn { border: 0; cursor: pointer; font-family: var(--body); }
+    .inquiry-actions .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
+    .inquiry-note { font-size: .74rem; line-height: 1.6; color: var(--muted); flex: 1; min-width: 200px; }
+    .inquiry-note a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .inquiry-status { margin-top: 1rem; font-size: .86rem; line-height: 1.6; color: var(--navy); }
+    .inquiry-status:empty { display: none; }
+    .inquiry-status.is-error { background: var(--sky-mist); border-radius: 14px; padding: .85rem 1rem; }
+    .inquiry-status a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .inquiry-done { text-align: center; padding: 1rem .5rem; }
+    .inquiry-done h3 { font-family: var(--title); font-size: 1.6rem; font-weight: 800; color: var(--navy); margin-bottom: .5rem; letter-spacing: -.01em; }
+    .inquiry-done p { font-size: .9rem; line-height: 1.7; color: var(--ink); max-width: 460px; margin: 0 auto; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 820px) {
+      .inquiry-card { padding: 1.6rem 1.25rem 1.5rem; border-radius: 22px; }
+      .inquiry-grid { grid-template-columns: 1fr; }
+      .inquiry-actions .btn { width: 100%; justify-content: center; }
+    }
     .cater-intro a:focus-visible { box-shadow: 0 0 0 2px var(--navy), 0 0 0 4px #fff; }
     @media (max-width: 820px) {
       .cater-grid, .cater-options { grid-template-columns: 1fr; }
@@ -398,7 +430,7 @@
   <h1>Bring Sweet Tapioca to your event <em>—</em> or come celebrate with us.</h1>
   <p class="hero-sub">From listening parties to corporate catering, we make every occasion sweeter.</p>
   <div class="hero-ctas">
-    <a href="mailto:sweettapioca.desserts@gmail.com" class="btn btn-navy">Get in Touch →</a>
+    <a href="#inquiry" class="btn btn-navy">Tell Us About Your Event →</a>
     <a href="#upcoming" class="btn btn-white">Upcoming Events</a>
   </div>
 </header>
@@ -439,9 +471,9 @@
       <div class="cater-intro" data-reveal>
         <p>Whether you're looking to have a <strong>live bobarista at your event</strong> or just want to pick up some drinks for the party, we have your back!</p>
         <p>We have flexible options so we can tailor the project and cost around your needs and budget.</p>
-        <p>Want to have an event at the shop? We do that too — email us to get started.</p>
+        <p>Want to have an event at the shop? We do that too — tell us about it below to get started.</p>
         <div class="row-btns" style="margin-top:1.4rem;">
-          <a href="mailto:sweettapioca.desserts@gmail.com" class="pill pill-white">Email us to get started →</a>
+          <a href="#inquiry" class="pill pill-white">Tell us about your event →</a>
           <a href="https://sweettapiocacafe.com/party-packs" class="pill pill-outline-white">See Party Packs</a>
         </div>
       </div>
@@ -477,8 +509,46 @@
     <div class="reviews-panel cta-panel" data-reveal>
       <p class="eyebrow">Let's plan it</p>
       <h2 class="display" id="book-h">Ready to book or have a question?</h2>
-      <p class="cta-sub">Email us and we'll get back to you to talk through the details. Or stop by the store and let's chat!</p>
-      <a href="mailto:sweettapioca.desserts@gmail.com" class="btn btn-white">sweettapioca.desserts@gmail.com</a>
+      <p class="cta-sub">Tell us a little about your event and we'll email you back to talk through the details. Or stop by the store and let's chat!</p>
+
+      <div class="inquiry-card" id="inquiry">
+        <!-- Netlify Forms: submissions are emailed to the cafe with Reply-To set to the customer's
+             "email" field, so hitting Reply answers the customer. Setup: CLAUDE.md §2 (Event inquiry form). -->
+        <form name="event-inquiry" method="POST" action="/events?sent=1#inquiry" data-netlify="true" netlify-honeypot="company" novalidate>
+          <input type="hidden" name="form-name" value="event-inquiry">
+          <input type="hidden" name="subject" value="New event inquiry from sweettapiocacafe.com">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="inquiry-grid">
+            <div class="field">
+              <label for="inq-name">Name</label>
+              <input id="inq-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="inq-email">Email</label>
+              <input id="inq-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="inq-email-hint">
+              <span class="field-hint" id="inq-email-hint">We'll reply here.</span>
+            </div>
+            <div class="field full">
+              <label for="inq-phone">Phone <span>(optional)</span></label>
+              <input id="inq-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+            <div class="field full">
+              <label for="inq-details">Tell us about your event</label>
+              <textarea id="inq-details" name="details" required maxlength="5000" aria-describedby="inq-details-hint"></textarea>
+              <span class="field-hint" id="inq-details-hint">Helpful to include: the date, about how many guests, where it is, and whether you'd like a live bobarista, a pick-up order, or a party at the cafe.</span>
+            </div>
+          </div>
+          <div class="inquiry-actions">
+            <button type="submit" class="btn btn-navy">Send to the Cafe →</button>
+            <p class="inquiry-note">Prefer email? Write to <a href="mailto:sweettapioca.desserts@gmail.com">sweettapioca.desserts@gmail.com</a>.</p>
+          </div>
+          <p class="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="inquiry-done" hidden tabindex="-1">
+          <h3>Thanks! Your note is on its way.</h3>
+          <p>We'll reply by email from sweettapioca.desserts@gmail.com, usually within a couple of days. Keep an eye on your spam folder just in case.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -529,6 +599,38 @@
   </div>
   <p class="footer-bottom">&copy; 2026 Sweet Tapioca Cafe &nbsp;·&nbsp; Boba Tea &amp; Desserts &nbsp;·&nbsp; Chesterfield, MO &nbsp;·&nbsp; <a href="mailto:sweettapioca.desserts@gmail.com?subject=Accessibility%20feedback">Accessibility feedback</a></p>
 </footer>
+
+<script>
+/* ─── EVENT INQUIRY FORM: sends in the background to Netlify Forms, stays on the page ─── */
+(function () {
+  var box = document.getElementById('inquiry'); if (!box) return;
+  var form = box.querySelector('form'), done = box.querySelector('.inquiry-done');
+  var status = form.querySelector('.inquiry-status'), btn = form.querySelector('button[type="submit"]');
+  function showDone() { form.hidden = true; done.hidden = false; done.focus(); }
+  if (/[?&]sent=1/.test(location.search)) showDone(); /* no-JS fallback lands here after a normal post */
+  var msgs = { name: 'Please add your name.', email: 'Please add an email address we can reply to.', details: 'Please tell us a little about your event.' };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'inquiry-status'; status.textContent = '';
+    var first = null, bad = [];
+    ['name', 'email', 'details'].forEach(function (n) {
+      var f = form.elements[n], v = f.value.trim(), ok = v && (n !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      f.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) { bad.push(n === 'email' && v ? 'Please check the email address.' : msgs[n]); first = first || f; }
+    });
+    if (first) { status.textContent = bad.join(' '); first.focus(); return; }
+    form.elements.subject.value = 'Event inquiry from ' + form.elements.name.value.trim().slice(0, 80);
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); showDone(); })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send to the Cafe →';
+        status.className = 'inquiry-status is-error';
+        status.innerHTML = 'Sorry, that didn\u2019t send. Please try again, email <a href="mailto:sweettapioca.desserts@gmail.com">sweettapioca.desserts@gmail.com</a>, or call <a href="tel:+16367781212">(636) 778-1212</a>.';
+      });
+  });
+})();
+</script>
 
 <script>
 /* ─── PAGE MOTION: reveals, color wash, menu rail ─── */
