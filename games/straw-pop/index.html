@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Straw Pop</title>
+<meta name="claude:search" content="Straw Pop is a one-tap timing arcade game for phones. A boba straw swings above a sealed cup and the player taps to punch it through the butterfly in the middle of the seal. The circle on the seal shrinks as points add up, then moves around and changes size from 30 points. Glossy 3D cup and straw in a navy, white and blue cafe look. Also: boba tea game, tap timing game, reflex game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0e265a;--deep:#0071bc;--sky:#29abe2}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{overflow:hidden;background:#fff;color:var(--navy);font:600 16px/1.35 Poppins,"Avenir Next",Montserrat,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;text-align:center;pointer-events:none}
+#score{font-size:64px;font-weight:800;line-height:1;padding-top:16px;font-variant-numeric:tabular-nums}
+#best{position:absolute;right:18px;top:22px;text-align:right;font-size:14px;line-height:1.2}
+#best b{display:block;font-size:22px;font-weight:800}
+#title{padding:22px 24px 0}
+h1{font-size:clamp(40px,13vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+#title p{margin-top:6px;font-size:16px}
+#mute{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;border:0;background:none;color:var(--navy);padding:10px;border-radius:50%;cursor:pointer}
+#mute svg{display:block;width:24px;height:24px}
+#foot{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;text-align:center;color:#fff;pointer-events:none}
+#msg{font-size:18px;font-weight:700;line-height:1.25;min-height:23px}
+#msg.big{font-size:30px;font-weight:800;line-height:1.15}
+#go{pointer-events:auto;font:inherit;font-size:20px;font-weight:800;color:var(--navy);background:#fff;border:0;border-radius:99px;height:56px;padding:0 40px;box-shadow:0 5px 0 var(--navy);cursor:pointer}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-height:600px){#score{font-size:50px;padding-top:12px}#go{height:50px}#title{padding-top:12px}h1{font-size:40px}#title p{font-size:14px;margin-top:2px}#title{padding-inline:12px}}
+</style></head><body>
+<canvas id="b" aria-hidden="true"></canvas><canvas id="c" role="img" aria-label="A straw swinging above a sealed boba cup"></canvas>
+<div id="hud">
+  <div id="title"><h1>Straw Pop</h1><p>Punch the straw through the butterfly.</p></div>
+  <div id="score" hidden>0</div>
+  <div id="best" hidden>Best<b id="bestn">0</b></div>
+</div>
+<button id="mute" aria-label="Sound" aria-pressed="true"></button>
+<div id="foot"><div id="msg" aria-live="polite"></div><button id="go">Play</button></div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body></html>
