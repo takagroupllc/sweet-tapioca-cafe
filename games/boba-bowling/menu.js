@@ -97,4 +97,4 @@ var SEASONALS = [
 
 // The link that "Challenge a friend" sends. On your own website the game uses its own address
 // automatically, so this is only used while it is opened inside Claude.
-var GAME_LINK = 'https://claude.ai/artifact/9fXMy2at79ukTcuVow7sSt';
+var GAME_LINK = 'https://sweettapiocacafe.com/games/boba-bowling/';
