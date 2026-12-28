@@ -11,6 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://sweettapiocacafe.com/games/">
   <meta name="theme-color" content="#0e2558">
+  <!-- Installing the arcade on a phone -->
+  <link rel="manifest" href="arcade.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Boba Arcade">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>
     :root { --navy:#0e2558; --sky:#25a4dd; --sky-text:#0e6e9e; --bounce:cubic-bezier(.34,1.56,.64,1); color-scheme: light; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -37,6 +44,14 @@
     #games p { font-size: .94rem; line-height: 1.45; margin: 0 8px; }
     @media (hover: hover) { #games a:hover { transform: translateY(-6px); box-shadow: 0 12px 0 var(--navy); } }
     #games a:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--navy); }
+
+    #install { max-width: 560px; margin: 0 auto 4rem; width: calc(100% - 24px); background: #fff; border-radius: 28px; padding: 24px; }
+    #install h2 { font: 800 1.5rem/1.05 'League Spartan', sans-serif; letter-spacing: -.02em; }
+    #install p { font-size: .94rem; margin-top: 10px; }
+    #install button { font: 700 1rem Montserrat, sans-serif; color: #fff; background: var(--navy); border: 0; border-radius: 99px; min-height: 48px; padding: 0 1.6rem; margin-top: 14px; cursor: pointer; }
+    #install button:hover { background: var(--sky-text); }
+    #install[hidden], #install [hidden] { display: none; }
+    @media (display-mode: standalone) { #install { display: none; } }
 
     #player { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--navy); }
     #player[hidden] { display: none; }
@@ -93,6 +108,14 @@
     <li><a href="boba-catch/"><img src="covers/boba-catch.jpg" alt="" width="640" height="812"><h2>Boba Catch</h2><p>Catch falling pearls and dodge the ice.</p></a></li>
     <li><a href="straw-pop/"><img src="covers/straw-pop.jpg" alt="" width="640" height="812"><h2>Straw Pop</h2><p>Time your tap to punch through the seal.</p></a></li>
   </ul>
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title">How to install</h2>
+    <p>Add the arcade to your home screen. It’s free, and the games work without signal.</p>
+    <button hidden>Install</button>
+    <p><b>Android:</b> <span>In Chrome, open the menu (⋮) and tap Add to home screen or Install app.</span></p>
+    <p><b>iPhone:</b> In Safari, tap Share, then Add to Home Screen. If you don’t see Share, tap ••• first.</p>
+    <p>Opened this inside Instagram or Facebook? Open it in Chrome or Safari first.</p>
+  </section>
 </main>
 
 <footer>
@@ -130,6 +153,17 @@
   links.forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); location.hash = name(a); }); });
   player.querySelector('button').addEventListener('click', function () { location.replace('#games'); });
   addEventListener('hashchange', show); show();
+})();
+</script>
+<script>
+/* Installing on a phone. sw.js keeps a copy of the games for playing without signal. */
+(function () {
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {}); });
+  var box = document.getElementById('install'), button = box.querySelector('button'), android = box.querySelector('span'), ask = null;
+  if (navigator.standalone) box.hidden = true;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; button.hidden = false; android.textContent = 'In Chrome, tap the Install button above.'; });
+  button.addEventListener('click', function () { if (ask) ask.prompt(); ask = null; button.hidden = true; android.textContent = 'In Chrome, open the menu (⋮) and tap Add to home screen or Install app.'; });
+  addEventListener('appinstalled', function () { box.hidden = true; });
 })();
 </script>
 </body>
